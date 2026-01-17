@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tikitoki - 3D Generative Design</title>
+    <meta name="description" content="Create stunning live 3D generative aesthetic designs with Tikitoki">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">TIKITOKI</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Main UI -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">TIKITOKI</span>
+        </div>
+        <div class="header-actions">
+            <button id="btn-randomize" class="btn btn-accent" title="Randomize">
+                <span class="btn-icon">⟳</span>
+                <span class="btn-label">RANDOM</span>
+            </button>
+            <button id="btn-screenshot" class="btn" title="Screenshot">
+                <span class="btn-icon">◫</span>
+                <span class="btn-label">CAPTURE</span>
+            </button>
+            <button id="btn-fullscreen" class="btn" title="Fullscreen">
+                <span class="btn-icon">⛶</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Control Panel -->
+    <aside class="control-panel">
+        <div class="panel-header">
+            <span class="panel-title">CONTROLS</span>
+            <button id="btn-toggle-panel" class="btn-toggle">−</button>
+        </div>
+
+        <div class="panel-content">
+            <!-- Shape Section -->
+            <div class="control-section">
+                <label class="control-label">SHAPE</label>
+                <div class="select-wrapper">
+                    <select id="shape-select">
+                        <option value="sphere">Sphere</option>
+                        <option value="cube">Cube</option>
+                        <option value="torus">Torus</option>
+                        <option value="icosahedron">Icosahedron</option>
+                        <option value="octahedron">Octahedron</option>
+                        <option value="cone">Cone</option>
+                        <option value="cylinder">Cylinder</option>
+                        <option value="torusKnot">Torus Knot</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Structure Section -->
+            <div class="control-section">
+                <label class="control-label">STRUCTURE</label>
+                <div class="select-wrapper">
+                    <select id="structure-select">
+                        <option value="single">Single</option>
+                        <option value="grid">Grid</option>
+                        <option value="spiral">Spiral</option>
+                        <option value="ring">Ring</option>
+                        <option value="sphere-formation">Sphere Formation</option>
+                        <option value="random">Random Cloud</option>
+                        <option value="helix">Double Helix</option>
+                        <option value="wave">Wave Field</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Movement Section -->
+            <div class="control-section">
+                <label class="control-label">MOVEMENT</label>
+                <div class="select-wrapper">
+                    <select id="movement-select">
+                        <option value="rotate">Rotate</option>
+                        <option value="wave">Wave</option>
+                        <option value="pulse">Pulse</option>
+                        <option value="orbit">Orbit</option>
+                        <option value="float">Float</option>
+                        <option value="chaos">Chaos</option>
+                        <option value="breathe">Breathe</option>
+                        <option value="spiral-motion">Spiral</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Style Section -->
+            <div class="control-section">
+                <label class="control-label">STYLE</label>
+                <div class="select-wrapper">
+                    <select id="style-select">
+                        <option value="neon">Neon Glow</option>
+                        <option value="wireframe">Wireframe</option>
+                        <option value="holographic">Holographic</option>
+                        <option value="glass">Glass</option>
+                        <option value="metallic">Metallic</option>
+                        <option value="gradient">Gradient</option>
+                        <option value="flat">Flat</option>
+                        <option value="chrome">Chrome</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-divider"></div>
+
+            <!-- Count Slider -->
+            <div class="control-section">
+                <div class="control-header">
+                    <label class="control-label">COUNT</label>
+                    <span id="count-value" class="control-value">25</span>
+                </div>
+                <input type="range" id="count-slider" class="slider" min="1" max="200" value="25">
+            </div>
+
+            <!-- Scale Slider -->
+            <div class="control-section">
+                <div class="control-header">
+                    <label class="control-label">SCALE</label>
+                    <span id="scale-value" class="control-value">1.0</span>
+                </div>
+                <input type="range" id="scale-slider" class="slider" min="0.1" max="3" step="0.1" value="1">
+            </div>
+
+            <!-- Speed Slider -->
+            <div class="control-section">
+                <div class="control-header">
+                    <label class="control-label">SPEED</label>
+                    <span id="speed-value" class="control-value">1.0</span>
+                </div>
+                <input type="range" id="speed-slider" class="slider" min="0" max="3" step="0.1" value="1">
+            </div>
+
+            <!-- Spacing Slider -->
+            <div class="control-section">
+                <div class="control-header">
+                    <label class="control-label">SPACING</label>
+                    <span id="spacing-value" class="control-value">2.0</span>
+                </div>
+                <input type="range" id="spacing-slider" class="slider" min="0.5" max="5" step="0.1" value="2">
+            </div>
+
+            <div class="control-divider"></div>
+
+            <!-- Colors -->
+            <div class="control-section color-section">
+                <label class="control-label">COLORS</label>
+                <div class="color-row">
+                    <div class="color-picker-wrapper">
+                        <label class="color-label">Primary</label>
+                        <input type="color" id="color-primary" class="color-picker" value="#00ffff">
+                    </div>
+                    <div class="color-picker-wrapper">
+                        <label class="color-label">Secondary</label>
+                        <input type="color" id="color-secondary" class="color-picker" value="#ff00ff">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background -->
+            <div class="control-section">
+                <div class="control-header">
+                    <label class="control-label">BACKGROUND</label>
+                    <span id="bg-value" class="control-value">0%</span>
+                </div>
+                <input type="range" id="bg-slider" class="slider" min="0" max="20" value="0">
+            </div>
+        </div>
+    </aside>
+
+    <!-- Info Display -->
+    <div class="info-display">
+        <div class="info-item">
+            <span class="info-label">FPS</span>
+            <span id="fps-counter" class="info-value">60</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">OBJECTS</span>
+            <span id="object-counter" class="info-value">0</span>
+        </div>
+    </div>
+
+    <!-- Hint -->
+    <div class="hint">
+        <span>Drag to rotate • Scroll to zoom • Right-click to pan</span>
+    </div>
+
+    <!-- Scripts -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
